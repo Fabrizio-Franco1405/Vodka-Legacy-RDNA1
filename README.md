@@ -1,16 +1,16 @@
 # Vodka Legacy
 
-**Independent versioning:** Vodka Legacy (formerly Vodka NoMesh / `larp-nomesh-patch`) is an independent community-maintained compatibility fork of [upstream Vodka](https://github.com/skuza-oss/vodka) and LARP. Our release numbers, such as **v0.8.6**, are assigned independently and have no numerical correspondence to upstream Vodka release numbers. For example, Vodka Legacy v0.8.6 uses upstream Vodka v0.7.1; it is not upstream Vodka v0.8.6. Upstream version numbers may advance separately.
+**Independent versioning:** Vodka Legacy (formerly Vodka NoMesh / `larp-nomesh-patch`) is an independent community-maintained compatibility fork of [upstream Vodka](https://github.com/skuza-oss/vodka) and LARP. Our release numbers, such as **v0.8.7**, are assigned independently and have no numerical correspondence to upstream Vodka release numbers. For example, Vodka Legacy v0.8.7 uses upstream Vodka v0.7.2; it is not upstream Vodka v0.8.7. Upstream version numbers may advance separately.
 
-[**v0.8.6 preview (Windows x64)**](https://github.com/cgz12345/vodka-legacy/releases/tag/v0.8.6) · [v0.8.6 release notes](https://github.com/cgz12345/vodka-legacy/blob/v0.8.6/docs/releases/v0.8.6.md) · [v0.8.5 stable rollback](https://github.com/cgz12345/vodka-legacy/releases/tag/v0.8.5)
+[**v0.8.7 preview (Windows x64)**](https://github.com/cgz12345/vodka-legacy/releases/tag/v0.8.7) · [Release notes](https://github.com/cgz12345/vodka-legacy/releases/tag/v0.8.7) · [v0.8.6](https://github.com/cgz12345/vodka-legacy/releases/tag/v0.8.6) · [v0.8.5 rollback](https://github.com/cgz12345/vodka-legacy/releases/tag/v0.8.5)
 
 Vodka Legacy translates mesh shader work into compute and raster passes for Direct3D 12 GPUs without native mesh shaders. It also includes compatibility paths for missing barycentrics and ray tracing.
 
 | Choose | When to use it | Executable |
 | --- | --- | --- |
-| **Vodka Legacy v0.8.6** · preview | Full upstream Vodka 0.7.1 runtime and matching launcher; Windows build, automated regressions and deployment validation passed. Exact release still needs physical GPU gameplay validation. | `vodka.exe` |
+| **Vodka Legacy v0.8.7** · preview | Upstream Vodka 0.7.2 candidate with compatibility and stability fixes. Gameplay validation remains limited; keep an older working release for rollback. | `vodka.exe` |
 | **Vodka Legacy v0.8.5** · prior release | Vodka 0.7.0 runtime, Radeon lighting changes and Mesh batch optimizations. Keep v0.8.4 available for rollback. | `vodka.exe` |
-| [Earlier LARP-based NoMesh v0.7.0](https://github.com/cgz12345/vodka-legacy/tree/larp-patch) | Use the earlier LARP-based NoMesh release if it runs better on your system or you need a comparison. | `larp.exe` |
+| [Earlier LARP-based NoMesh v0.7.0](https://github.com/cgz12345/vodka-legacy/tree/daec7e03cd4b195de42c8365c831c629dd5b1583) | Use the earlier LARP-based NoMesh release if it runs better on your system or you need a comparison. | `larp.exe` |
 
 > **Our earlier LARP-based v0.7.1 release was withdrawn** after reports of crashes and rendering regressions. I released it without enough gameplay testing, and I’m sorry for the time you spent troubleshooting. Please keep your saves and shader cache when changing versions.
 
@@ -79,11 +79,11 @@ Use [the tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.5) fo
 | **P2** | Performance, SR/FG and frame pacing | Profile base FPS, 1% lows, command preparation, pipeline compilation and GPU execution; improve translation and batching without reducing correctness. Investigate XeSS/FSR history, motion vectors, ghosting and stutter only after isolating native rendering. |
 | **P2** | Infrastructure and diagnostics | Improve crash diagnostics/DRED, shader and pipeline regression tests, build/launcher compatibility and reproducible benchmarks. Documentation and minimal test harnesses are welcome. |
 
-For the AMD lighting investigation, see [the development notes](https://github.com/cgz12345/vodka-legacy/blob/vodka-performance-dev/docs/rdna1-lighting-followup.md). The work is no longer limited to missing sunlight: stability, long-session performance and flickering/missing geometry now deserve at least as much attention.
+For the AMD lighting investigation, see [the development notes](https://github.com/cgz12345/vodka-legacy/blob/1703b3d6516ceacc793d3af623a09aa6e996d04f/docs/rdna1-lighting-followup.md). The work is no longer limited to missing sunlight: stability, long-session performance and flickering/missing geometry now deserve at least as much attention.
 
 ### Your first PR
 
-1. Fork the repository and branch from [`vodka-latest-audit-dev`](https://github.com/cgz12345/vodka-legacy/tree/vodka-latest-audit-dev) for the current full Vodka integration, `vodka-patch` for the public replay path, or `larp-patch` for LARP-specific changes.
+1. Fork the repository and branch from [`vodka-075-sync`](https://github.com/cgz12345/vodka-legacy/tree/vodka-075-sync). Target that branch for new PRs.
 2. Pick an issue and keep the change focused. For Vodka, submit reproducible patches in `vodka-port/` and integration tooling, not the generated source tree. Clearly distinguish upstream fixes from NoMesh-specific changes.
 3. Link the issue, explain the root-cause evidence and code change, and include GPU/driver, exact build, reproduction steps and available before/after results. For performance changes, use the same scene/settings with frame generation off and a warmed cache; report base FPS and frame times. Report compile-only or untested work honestly.
 
@@ -165,9 +165,9 @@ For contributors investigating a D3D12 crash, run `Play-LARP-NoMesh.cmd -DebugDr
 
 This community project uses AI-assisted development and testing. Hardware reports from players help us verify behavior beyond the maintainer’s test system.
 
-## How the branches relate
+## Historical LARP and Vodka relationship
 
-Both branches share [fd650bb](https://github.com/cgz12345/vodka-legacy/commit/fd650bb970f16ac4f08de8f9e99a187ee6c4d6b9). Vodka builds from a pinned [upstream Vodka](https://github.com/skuza-oss/vodka) checkout plus this repository’s migration patches. The `larp/` directory supplies inputs to that process. Compare the generated `vodka-integration/` tree with LARP before porting a change.
+The archived LARP and Vodka histories share [fd650bb](https://github.com/cgz12345/vodka-legacy/commit/fd650bb970f16ac4f08de8f9e99a187ee6c4d6b9). Vodka builds from a pinned [upstream Vodka](https://github.com/skuza-oss/vodka) checkout plus this repository’s migration patches. The `larp/` directory supplies inputs to that process. Compare the generated `vodka-integration/` tree with LARP before porting a change.
 
 | Area | Vodka implementation |
 | --- | --- |
@@ -176,11 +176,11 @@ Both branches share [fd650bb](https://github.com/cgz12345/vodka-legacy/commit/fd
 | XeSS history | Vodka checks the input epoch, dimensions and flags. LARP also compares successive camera views and explicitly pauses FG on bypassed presents. |
 | Experimental features | LARP’s `LARP_FOCUS_MASK_CLEAR` switch has no corresponding Vodka implementation in this snapshot. |
 
-This comparison covers [Vodka 89c42a0](https://github.com/cgz12345/vodka-legacy/tree/89c42a0f62caa8344e1198f1013e0280325234fe) and [LARP 5c6e555](https://github.com/cgz12345/vodka-legacy/tree/5c6e555727f5498162c2dcab062aa4115c869f1c). The LARP branch includes development work beyond the v0.7.0 download.
+This comparison covers [Vodka 89c42a0](https://github.com/cgz12345/vodka-legacy/tree/89c42a0f62caa8344e1198f1013e0280325234fe) and [LARP 5c6e555](https://github.com/cgz12345/vodka-legacy/tree/5c6e555727f5498162c2dcab062aa4115c869f1c). The archived LARP branch includes development work beyond the v0.7.0 download.
 
 ### Build from source
 
-For v0.8.6 and the full Vodka 0.7.1 integration, use the [v0.8.6 tagged source and instructions](https://github.com/cgz12345/vodka-legacy/tree/v0.8.6) or the [active development branch](https://github.com/cgz12345/vodka-legacy/tree/vodka-latest-audit-dev). The commands below describe the older replay path on this branch, not the v0.8.6 source tree.
+For published releases, use the [v0.8.7 tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.7) or [v0.8.6 tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.6). For current development, use the [Vodka 0.7.5 integration workflow](https://github.com/cgz12345/vodka-legacy/blob/vodka-075-sync/.github/workflows/vodka-075-sync.yml). The commands below describe the older public replay path, not the current release or development source trees.
 
 Use the [Windows workflow](.github/workflows/vodka-port-integration.yml) for the pinned base, toolchain, SDK and packaging steps. To reproduce the source tree in a clean checkout with Git, Python 3 and PowerShell, run the following from the repository root with LF checkout settings (`core.autocrlf=false`).
 
@@ -194,7 +194,7 @@ python tools/prepare-vodka-port.py --vodka vodka-base --out vodka-integration --
 
 The output directory must be new. Build from `vodka-integration` after fetching the FidelityFX sources as shown in the workflow.
 
-[Community contribution history](https://github.com/cgz12345/vodka-legacy/blob/larp-patch/docs/contributions.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Earlier tuning guide](https://github.com/cgz12345/vodka-legacy/blob/89c42a0f62caa8344e1198f1013e0280325234fe/README.md)
+[Community contribution history](https://github.com/cgz12345/vodka-legacy/blob/daec7e03cd4b195de42c8365c831c629dd5b1583/docs/contributions.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Earlier tuning guide](https://github.com/cgz12345/vodka-legacy/blob/89c42a0f62caa8344e1198f1013e0280325234fe/README.md)
 
 ## License & Credits
 
