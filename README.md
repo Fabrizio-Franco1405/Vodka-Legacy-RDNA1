@@ -14,6 +14,14 @@ Vodka Legacy translates mesh shader work into compute and raster passes for Dire
 
 > **Our earlier LARP-based v0.7.1 release was withdrawn** after reports of crashes and rendering regressions. I released it without enough gameplay testing, and I’m sorry for the time you spent troubleshooting. Please keep your saves and shader cache when changing versions.
 
+## Development branches
+
+- [`vodka-patch`](https://github.com/cgz12345/vodka-legacy/tree/vodka-patch) — public/default branch.
+- [`vodka-dev`](https://github.com/cgz12345/vodka-legacy/tree/vodka-dev) — **the only active Vodka development branch**, used for future upstream integrations and all new fixes.
+- [`larp-patch`](https://github.com/cgz12345/vodka-legacy/tree/larp-patch) — preserved final LARP-based source.
+
+[Archived branches and exact commit history](https://github.com/cgz12345/vodka-legacy/blob/vodka-dev/docs/branch-archive-20261216.md). Use version tags for reproducible builds.
+
 ## Community-tested status — v0.8.5
 
 Community-tested v0.8.5 is playable on several Pascal and RDNA1 systems, but compatibility and performance are not uniform. Keep a working older build as a fallback. The following status reflects community testing, not a claim that every GPU has been fixed.
@@ -83,7 +91,7 @@ For the AMD lighting investigation, see [the development notes](https://github.c
 
 ### Your first PR
 
-1. Fork the repository and branch from [`vodka-075-sync`](https://github.com/cgz12345/vodka-legacy/tree/vodka-075-sync). Target that branch for new PRs.
+1. Fork the repository and branch from [`vodka-dev`](https://github.com/cgz12345/vodka-legacy/tree/vodka-dev). Target that branch for new PRs.
 2. Pick an issue and keep the change focused. For Vodka, submit reproducible patches in `vodka-port/` and integration tooling, not the generated source tree. Clearly distinguish upstream fixes from NoMesh-specific changes.
 3. Link the issue, explain the root-cause evidence and code change, and include GPU/driver, exact build, reproduction steps and available before/after results. For performance changes, use the same scene/settings with frame generation off and a warmed cache; report base FPS and frame times. Report compile-only or untested work honestly.
 
@@ -180,7 +188,7 @@ This comparison covers [Vodka 89c42a0](https://github.com/cgz12345/vodka-legacy/
 
 ### Build from source
 
-For published releases, use the [v0.8.7 tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.7) or [v0.8.6 tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.6). For current development, use the [Vodka 0.7.5 integration workflow](https://github.com/cgz12345/vodka-legacy/blob/vodka-075-sync/.github/workflows/vodka-075-sync.yml). The commands below describe the older public replay path, not the current release or development source trees.
+For published releases, use the [v0.8.7 tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.7) or [v0.8.6 tagged source](https://github.com/cgz12345/vodka-legacy/tree/v0.8.6). For current development, use the [Vodka 0.7.5 integration workflow](https://github.com/cgz12345/vodka-legacy/blob/vodka-dev/.github/workflows/vodka-075-sync.yml). The commands below describe the older public replay path, not the current release or development source trees.
 
 Use the [Windows workflow](.github/workflows/vodka-port-integration.yml) for the pinned base, toolchain, SDK and packaging steps. To reproduce the source tree in a clean checkout with Git, Python 3 and PowerShell, run the following from the repository root with LF checkout settings (`core.autocrlf=false`).
 
