@@ -176,7 +176,7 @@ The archived LARP and Vodka histories share [fd650bb](https://github.com/cgz1234
 | XeSS history | Vodka checks the input epoch, dimensions and flags. LARP also compares successive camera views and explicitly pauses FG on bypassed presents. |
 | Experimental features | LARP’s `LARP_FOCUS_MASK_CLEAR` switch has no corresponding Vodka implementation in this snapshot. |
 
-This comparison covers [Vodka 89c42a0](https://github.com/cgz12345/vodka-legacy/tree/89c42a0f62caa8344e1198f1013e0280325234fe) and [LARP 5c6e555](https://github.com/cgz12345/vodka-legacy/tree/5c6e555727f5498162c2dcab062aa4115c869f1c). The archived LARP branch includes development work beyond the v0.7.0 download.
+This comparison covers [Vodka 89c42a0](https://github.com/cgz12345/vodka-legacy/tree/89c42a0f62caa8344e1198f1013e0280325234fe) and [LARP 5c6e555](https://github.com/cgz12345/vodka-legacy/tree/5c6e555727f5498162c2dcab062aa4115c869f1c). The preserved LARP branch includes development work beyond the v0.7.0 download.
 
 ### Build from source
 
