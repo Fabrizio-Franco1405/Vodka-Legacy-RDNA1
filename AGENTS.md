@@ -1,6 +1,15 @@
 # AGENTS.md — AI Assistant & Contributor Guide
 
-This repository (`cgz12345/larp-nomesh-patch`) is **100% AI-built** and designed so any player or contributor can use an AI coding assistant (Antigravity, Claude Code, Codex, Cursor, etc.) to install, tune, debug GPU crashes, or submit PRs.
+This repository (`cgz12345/vodka-legacy`) is **100% AI-built** and designed so any player or contributor can use an AI coding assistant (Antigravity, Claude Code, Codex, Cursor, etc.) to install, tune, debug GPU crashes, or submit PRs.
+
+## Active development
+
+- `vodka-075-sync` is the sole maintained development branch. All new runtime, launcher, compatibility, performance and upstream integration work targets this branch. Do not create additional long-lived development branches.
+- `vodka-patch` is the public/default branch for release documentation and the historical replay path. Do not push unvalidated runtime changes to it or publish without maintainer approval.
+- Follow the [current Vodka 0.7.5 integration workflow](https://github.com/cgz12345/vodka-legacy/blob/vodka-075-sync/.github/workflows/vodka-075-sync.yml). Generate the candidate from pinned upstream source with `tools/prepare-vodka075.py`; maintain the reproducible patches and integration tooling, not the generated source tree. Verify the Windows build and report actual GPU testing separately from CI.
+- Use release tags for exact published versions and the [archive index](https://github.com/cgz12345/vodka-legacy/blob/vodka-075-sync/docs/branch-archive-20261216.md) for retired branches. Preserve contributor authorship and credits.
+
+The sections below document the historical LARP source and troubleshooting path. Apply their build, export and runtime instructions only when appropriate to that historical source; check the current Vodka implementation and workflow first.
 
 ## 1. Repository Layout & Upstream Base
 
@@ -47,6 +56,6 @@ This repository (`cgz12345/larp-nomesh-patch`) is **100% AI-built** and designed
    - `LARP_ONE_QUEUE=1` (rules out cross-queue sync)
    - `LARP_WINE_NO_SPARSE=1` (rules out sparse tile mappings)
    - `LARP_MESH_EMU_BATCH=0` (rules out 3-phase batching)
-   - Do not relax `LARP_HEAP_FIRST_LANE` or `LARP_NO_LIVE_QUADS` on players' AMD systems. The five-hash `LARP_NO_LIVE_QUADS` test in [#73](https://github.com/cgz12345/larp-nomesh-patch/issues/73#issuecomment-7666544782) caused a device hang on RX 5700 and was withdrawn. See the [developer investigation](https://github.com/cgz12345/larp-nomesh-patch/blob/vodka-performance-dev/docs/rdna1-lighting-followup.md).
+   - Do not relax `LARP_HEAP_FIRST_LANE` or `LARP_NO_LIVE_QUADS` on players' AMD systems. The five-hash `LARP_NO_LIVE_QUADS` test in [#73](https://github.com/cgz12345/vodka-legacy/issues/73#issuecomment-7666544782) caused a device hang on RX 5700 and was withdrawn. See the [developer investigation](https://github.com/cgz12345/vodka-legacy/blob/1703b3d6516ceacc793d3af623a09aa6e996d04f/docs/rdna1-lighting-followup.md).
    - `LARP_SKIP_PIPELINES=<hash>` (bisect a single crashing shader hash)
 4. When your fix works locally, export `patches/larp-nomesh-compat.patch`, verify `git apply --check`, and open a Pull Request!
