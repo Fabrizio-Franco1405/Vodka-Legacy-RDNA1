@@ -10,3 +10,7 @@ logs/
 
 /lighting-calibration/
 **/__pycache__/
+scripts/linux/linux-config.env
+# Linux Launcher build & release artifacts
+linux-launcher/target/
+dist/

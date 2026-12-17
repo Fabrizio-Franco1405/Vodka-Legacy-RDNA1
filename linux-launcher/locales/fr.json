@@ -1,0 +1,22 @@
+{
+  "tag": "fr",
+  "messages": {
+    "launcher.play": "Jouer",
+    "launcher.saves": "Sauvegardes",
+    "launcher.system": "Système",
+    "launcher.logs": "Journaux",
+    "launcher.prepare_shaders": "Préparer les shaders",
+    "launcher.ready": "Prêt",
+    "launcher.search": "Rechercher...",
+    "launcher.changed": "Modifiés",
+    "launcher.color_theme": "Thème de couleur",
+    "launcher.color_theme_desc": "Palette visuelle du lanceur Linux.",
+    "launcher.setup_title": "Configurer VODKA",
+    "launcher.setup_subtitle": "Les chemins Linux sont mappés automatiquement vers Z: pour Proton.",
+    "launcher.browse": "Parcourir",
+    "launcher.open_folder": "Ouvrir le dossier",
+    "launcher.reload": "Recharger",
+    "launcher.open_logs": "Ouvrir les journaux",
+    "launcher.filter_logs": "Filtrer les lignes..."
+  }
+}
