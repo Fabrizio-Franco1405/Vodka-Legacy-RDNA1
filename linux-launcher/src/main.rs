@@ -100,6 +100,10 @@ struct VodkaApp {
     sys: SysInfo,
     log_text: String,
     log_filter: String,
+    launch_rx: std::sync::mpsc::Receiver<(Result<String, String>, bool)>,
+    launch_tx: std::sync::mpsc::Sender<(Result<String, String>, bool)>,
+    game_busy: bool,
+    last_busy_poll: std::time::Instant,
     locale: i18n::Locale,
 }
 
@@ -118,6 +122,8 @@ impl VodkaApp {
         let init_lang = cfg.env_overrides.get("LARP_LANGUAGE").map(|s| s.as_str()).unwrap_or("auto").to_string();
         let locale = i18n::Locale::load(&init_lang);
         let ready_txt = locale.get("launcher.ready", "Ready");
+        let (launch_tx, launch_rx) = std::sync::mpsc::channel();
+        let game_busy = proton::is_game_busy();
         let mut app = Self {
             cfg,
             tab: Tab::Play,
@@ -127,6 +133,10 @@ impl VodkaApp {
             sys: SysInfo::detect(),
             log_text: String::new(),
             log_filter: String::new(),
+            launch_rx,
+            launch_tx,
+            game_busy,
+            last_busy_poll: std::time::Instant::now(),
             locale,
         };
         app.reload_latest_log();
@@ -170,6 +180,29 @@ impl VodkaApp {
 
 impl eframe::App for VodkaApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        while let Ok((res, busy)) = self.launch_rx.try_recv() {
+            self.game_busy = busy;
+            match res {
+                Ok(m) if m == "__DONE__" => {
+                    self.status = self.locale.get("launcher.ready", "Ready");
+                    self.reload_latest_log();
+                }
+                Ok(m) => self.status = m,
+                Err(e) => self.status = e,
+            }
+        }
+        if self.last_busy_poll.elapsed() >= std::time::Duration::from_millis(500) {
+            let now_busy = proton::is_game_busy();
+            if self.game_busy && !now_busy {
+                self.status = self.locale.get("launcher.ready", "Ready");
+            }
+            self.game_busy = now_busy;
+            self.last_busy_poll = std::time::Instant::now();
+        }
+        if self.game_busy {
+            ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        }
+
         let pal = self.cfg.theme.palette();
         apply_theme(ctx, pal);
         let ready = self.is_ready();
@@ -229,18 +262,29 @@ impl eframe::App for VodkaApp {
                     ui.label(egui::RichText::new(&self.status).size(13.0).color(c32(pal.text_dim)));
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let play_lbl = self.locale.get("launcher.play", "Play");
+                        let can_launch = ready && !self.game_busy;
+                        let play_lbl = if self.game_busy {
+                            self.locale.get("launcher.running", "Running...")
+                        } else {
+                            self.locale.get("launcher.play", "Play")
+                        };
                         let play_btn = egui::Button::new(
                             egui::RichText::new(format!("{}  {play_lbl}", icons::PLAY)).size(15.0).strong().color(egui::Color32::WHITE),
                         )
-                        .fill(if ready { c32(pal.accent) } else { c32(pal.border) })
+                        .fill(if can_launch { c32(pal.accent) } else { c32(pal.border) })
                         .min_size(egui::vec2(120.0, 38.0));
-                        if ui.add_enabled(ready, play_btn).clicked() {
-                            let _ = self.cfg.save();
-                            self.status = match proton::launch_vodka(&self.cfg, false) {
-                                Ok(m) => m,
-                                Err(e) => e,
-                            };
+                        if ui.add_enabled(can_launch, play_btn).clicked() {
+                            self.game_busy = true;
+                            self.status = self.locale.get("launcher.launching", "Launching Vodka...");
+                            let tx = self.launch_tx.clone();
+                            let ctx_rep = ctx.clone();
+                            let started = proton::launch_vodka_async(self.cfg.clone(), false, move |res, busy| {
+                                let _ = tx.send((res, busy));
+                                ctx_rep.request_repaint();
+                            });
+                            if !started {
+                                self.status = self.locale.get("launcher.already_running", "Vodka is already running.");
+                            }
                         }
 
                         let prep_lbl = self.locale.get("launcher.prepare_shaders", "Prepare Shaders");
@@ -248,12 +292,18 @@ impl eframe::App for VodkaApp {
                             egui::RichText::new(format!("{}  {prep_lbl}", icons::WRENCH)).size(13.5).color(c32(pal.text)),
                         )
                         .min_size(egui::vec2(150.0, 38.0));
-                        if ui.add_enabled(ready, prep_btn).clicked() {
-                            let _ = self.cfg.save();
-                            self.status = match proton::launch_vodka(&self.cfg, true) {
-                                Ok(m) => m,
-                                Err(e) => e,
-                            };
+                        if ui.add_enabled(can_launch, prep_btn).clicked() {
+                            self.game_busy = true;
+                            self.status = self.locale.get("launcher.launching", "Launching Vodka...");
+                            let tx = self.launch_tx.clone();
+                            let ctx_rep = ctx.clone();
+                            let started = proton::launch_vodka_async(self.cfg.clone(), true, move |res, busy| {
+                                let _ = tx.send((res, busy));
+                                ctx_rep.request_repaint();
+                            });
+                            if !started {
+                                self.status = self.locale.get("launcher.already_running", "Vodka is already running.");
+                            }
                         }
                     });
                 });

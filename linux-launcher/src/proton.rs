@@ -113,7 +113,62 @@ pub fn build_launch_spec(cfg: &LauncherConfig, prepare_only: bool) -> Result<Lau
     })
 }
 
-pub fn launch_vodka(cfg: &LauncherConfig, prepare_only: bool) -> Result<String, String> {
+static LAUNCH_ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn is_vodka_running() -> bool {
+    let my_pid = std::process::id();
+    let Ok(entries) = std::fs::read_dir("/proc") else {
+        return false;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(pid) = name.to_str().and_then(|s| s.parse::<u32>().ok()) else {
+            continue;
+        };
+        if pid == my_pid {
+            continue;
+        }
+        let Ok(raw) = std::fs::read(entry.path().join("cmdline")) else {
+            continue;
+        };
+        let Some(first_arg) = raw.split(|&b| b == 0).next() else {
+            continue;
+        };
+        let exe = String::from_utf8_lossy(first_arg).to_ascii_lowercase();
+        if exe.split(['/', char::from(92u8)]).next_back() == Some("vodka.exe") {
+            return true;
+        }
+    }
+    false
+}
+
+pub fn is_launch_active() -> bool {
+    LAUNCH_ACTIVE.load(std::sync::atomic::Ordering::Acquire)
+}
+
+pub fn is_game_busy() -> bool {
+    is_launch_active() || is_vodka_running()
+}
+
+pub fn try_acquire_launch() -> bool {
+    if is_vodka_running() {
+        return false;
+    }
+    LAUNCH_ACTIVE
+        .compare_exchange(
+            false,
+            true,
+            std::sync::atomic::Ordering::AcqRel,
+            std::sync::atomic::Ordering::Acquire,
+        )
+        .is_ok()
+}
+
+pub fn release_launch() {
+    LAUNCH_ACTIVE.store(false, std::sync::atomic::Ordering::Release);
+}
+
+fn spawn_proton_child(cfg: &LauncherConfig, prepare_only: bool) -> Result<(std::process::Child, String), String> {
     let spec = build_launch_spec(cfg, prepare_only)?;
 
     for sub in ["compatdata", "data", "cache", "logs"] {
@@ -127,10 +182,61 @@ pub fn launch_vodka(cfg: &LauncherConfig, prepare_only: bool) -> Result<String, 
         .stdout(Stdio::null())
         .stderr(Stdio::null());
 
-    cmd.spawn().map_err(|e| format!("Error al lanzar Proton: {e}"))?;
-    Ok(if prepare_only {
+    let child = cmd.spawn().map_err(|e| format!("Error al lanzar Proton: {e}"))?;
+    let msg = if prepare_only {
         "Compilando shaders en segundo plano...".into()
     } else {
         "Vodka iniciado con Proton.".into()
-    })
+    };
+    Ok((child, msg))
+}
+
+pub fn launch_vodka(cfg: &LauncherConfig, prepare_only: bool) -> Result<String, String> {
+    if !try_acquire_launch() {
+        return Err("Vodka ya está en ejecución.".into());
+    }
+    match spawn_proton_child(cfg, prepare_only) {
+        Ok((mut child, msg)) => {
+            std::thread::spawn(move || {
+                let _ = child.wait();
+                while is_vodka_running() {
+                    std::thread::sleep(std::time::Duration::from_millis(500));
+                }
+                release_launch();
+            });
+            Ok(msg)
+        }
+        Err(e) => {
+            release_launch();
+            Err(e)
+        }
+    }
+}
+
+pub fn launch_vodka_async<F>(cfg: LauncherConfig, prepare_only: bool, on_event: F) -> bool
+where
+    F: Fn(Result<String, String>, bool) + Send + 'static,
+{
+    if !try_acquire_launch() {
+        return false;
+    }
+    std::thread::spawn(move || {
+        let _ = cfg.save();
+        match spawn_proton_child(&cfg, prepare_only) {
+            Ok((mut child, msg)) => {
+                on_event(Ok(msg), true);
+                let _ = child.wait();
+                while is_vodka_running() {
+                    std::thread::sleep(std::time::Duration::from_millis(500));
+                }
+                release_launch();
+                on_event(Ok("__DONE__".into()), false);
+            }
+            Err(e) => {
+                release_launch();
+                on_event(Err(e), false);
+            }
+        }
+    });
+    true
 }

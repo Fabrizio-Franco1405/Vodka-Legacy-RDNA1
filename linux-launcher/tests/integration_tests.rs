@@ -23,11 +23,13 @@ fn make_sandbox(name: &str) -> (PathBuf, LauncherConfig) {
     let proton_bin = root.join("proton");
     fs::write(&proton_bin, b"#!/bin/sh").unwrap();
 
-    let mut cfg = LauncherConfig::default();
-    cfg.vodka_dir = vodka_dir.to_string_lossy().into_owned();
-    cfg.game_dir = game_dir.to_string_lossy().into_owned();
-    cfg.proton_bin = proton_bin.to_string_lossy().into_owned();
-    cfg.steam_root = root.join("steam").to_string_lossy().into_owned();
+    let cfg = LauncherConfig {
+        vodka_dir: vodka_dir.to_string_lossy().into_owned(),
+        game_dir: game_dir.to_string_lossy().into_owned(),
+        proton_bin: proton_bin.to_string_lossy().into_owned(),
+        steam_root: root.join("steam").to_string_lossy().into_owned(),
+        ..Default::default()
+    };
     (root, cfg)
 }
 
@@ -234,4 +236,17 @@ fn test_100_percent_settings_have_exact_translations() {
             def.env_key
         );
     }
+}
+
+#[test]
+fn test_single_instance_launch_lock_prevents_duplicates() {
+    use vodka_linux_launcher::proton;
+    proton::release_launch();
+    assert!(proton::try_acquire_launch(), "El primer clic debe adquirir el candado");
+    for _ in 0..100 {
+        assert!(!proton::try_acquire_launch(), "Clics repetidos no deben lanzar duplicados");
+    }
+    assert!(proton::is_launch_active());
+    proton::release_launch();
+    assert!(!proton::is_launch_active());
 }

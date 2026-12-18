@@ -13,8 +13,9 @@ pub struct Palette {
     pub is_dark: bool,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum Theme {
+    #[default]
     Ember,
     Obsidian,
     Zinc,
@@ -23,12 +24,6 @@ pub enum Theme {
     Violet,
     Paper,
     Chalk,
-}
-
-impl Default for Theme {
-    fn default() -> Self {
-        Self::Ember
-    }
 }
 
 impl Theme {

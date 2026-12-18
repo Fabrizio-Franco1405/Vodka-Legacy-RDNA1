@@ -62,5 +62,8 @@
     "opt.LARP_RESIDENCY_ALIAS_POOL.about": "Protects the shared alias pool from eviction on 8 GB GPUs.",
     "opt.LARP_D3D12_DRED.label": "D3D12 DRED Diagnostics",
     "opt.LARP_D3D12_DRED.about": "Logs the exact faulting GPU address on device removal crashes."
-  }
+  },
+  "launcher.running": "Running...",
+  "launcher.launching": "Launching Vodka...",
+  "launcher.already_running": "Vodka is already running."
 }

@@ -18,5 +18,8 @@
     "launcher.reload": "Neu laden",
     "launcher.open_logs": "Protokollordner öffnen",
     "launcher.filter_logs": "Zeilen filtern..."
-  }
+  },
+  "launcher.running": "Running...",
+  "launcher.launching": "Launching Vodka...",
+  "launcher.already_running": "Vodka is already running."
 }

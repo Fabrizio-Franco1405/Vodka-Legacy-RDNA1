@@ -18,5 +18,8 @@
     "launcher.reload": "Recharger",
     "launcher.open_logs": "Ouvrir les journaux",
     "launcher.filter_logs": "Filtrer les lignes..."
-  }
+  },
+  "launcher.running": "Running...",
+  "launcher.launching": "Launching Vodka...",
+  "launcher.already_running": "Vodka is already running."
 }
