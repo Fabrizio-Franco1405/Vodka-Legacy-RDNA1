@@ -143,6 +143,14 @@ impl VodkaApp {
         app
     }
 
+    fn sync_from_settings_ini(&mut self) {
+        if !self.cfg.vodka_dir.is_empty() {
+            let ini = vodka_linux_launcher::settings_ini::settings_ini_path(&self.cfg.vodka_dir);
+            let _ = vodka_linux_launcher::settings_ini::import_from_ini(&ini, &mut self.cfg.env_overrides);
+            let _ = self.cfg.save_to(&LauncherConfig::config_path());
+        }
+    }
+
     fn reload_latest_log(&mut self) {
         let logs_dir = Path::new(&self.cfg.vodka_dir).join("logs");
         let latest = std::fs::read_dir(&logs_dir)
@@ -185,6 +193,7 @@ impl eframe::App for VodkaApp {
             match res {
                 Ok(m) if m == "__DONE__" => {
                     self.status = self.locale.get("launcher.ready", "Ready");
+                    self.sync_from_settings_ini();
                     self.reload_latest_log();
                 }
                 Ok(m) => self.status = m,
@@ -195,6 +204,7 @@ impl eframe::App for VodkaApp {
             let now_busy = proton::is_game_busy();
             if self.game_busy && !now_busy {
                 self.status = self.locale.get("launcher.ready", "Ready");
+                self.sync_from_settings_ini();
             }
             self.game_busy = now_busy;
             self.last_busy_poll = std::time::Instant::now();
