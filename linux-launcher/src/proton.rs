@@ -45,6 +45,7 @@ pub fn build_launch_spec(cfg: &LauncherConfig, prepare_only: bool) -> Result<Lau
     let compatdata = Path::new(&cfg.vodka_dir).join("compatdata");
     let data_dir = Path::new(&cfg.vodka_dir).join("data");
     let cache_dir = Path::new(&cfg.vodka_dir).join("cache");
+    let log_file = Path::new(&cfg.vodka_dir).join("logs").join("vodka-runtime.log");
 
     let mut env = BTreeMap::new();
     env.insert("STEAM_COMPAT_DATA_PATH".into(), compatdata.to_string_lossy().into_owned());
@@ -59,6 +60,9 @@ pub fn build_launch_spec(cfg: &LauncherConfig, prepare_only: bool) -> Result<Lau
     env.insert("LARP_SKIP_SHADOW_MESH".into(), cfg.shadow_mode.clone());
     env.insert("LARP_DISPLAY_MODE".into(), cfg.display_mode.clone());
     env.insert("LARP_DSP_REVERB".into(), "1".into());
+    env.insert("LARP_LOG_FILE".into(), to_win_path(&log_file.to_string_lossy()));
+    env.insert("LARP_PACK_COPIES".into(), "1".into());
+    env.insert("LARP_KEEP_WORLD_LOAD".into(), "1".into());
 
     if !cfg.resolution.trim().is_empty() {
         env.insert("LARP_RESOLUTION".into(), cfg.resolution.trim().to_string());

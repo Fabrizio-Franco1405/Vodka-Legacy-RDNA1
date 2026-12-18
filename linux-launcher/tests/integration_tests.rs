@@ -178,6 +178,7 @@ fn test_bidirectional_f10_settings_ini_sync() {
     assert!(imported >= 4);
     assert_eq!(fresh_env.get("LARP_TEXTURE_DETAIL").map(String::as_str), Some("2"));
     assert_eq!(fresh_env.get("LARP_FIRST_PERSON").map(String::as_str), Some("1"));
+    assert!(!fresh_env.contains_key("LARP_FRAME_GENERATION"), "No se debe importar el literal default");
     assert!(!F10_ENV_MAP.is_empty());
 
     assert_eq!(to_win_path("/run/media/test"), "Z:\\run\\media\\test");

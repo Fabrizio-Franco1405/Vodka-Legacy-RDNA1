@@ -3,7 +3,6 @@ use std::path::{Path, PathBuf};
 
 /// Mapeo bidireccional entre claves de F10 (settings.ini) y variables LARP_*
 pub const F10_ENV_MAP: &[(&str, &str)] = &[
-    ("language", "LARP_LANGUAGE"),
     ("resolution", "LARP_RESOLUTION"),
     ("frame_rate", "LARP_FRAME_RATE"),
     ("upscaler", "LARP_UPSCALER"),
@@ -48,7 +47,7 @@ pub fn import_from_ini(ini_path: &Path, env_overrides: &mut BTreeMap<String, Str
             let key = k.trim();
             let val = v.trim();
             if let Some((_, env_key)) = F10_ENV_MAP.iter().find(|(ini_k, _)| *ini_k == key) {
-                if !val.is_empty() {
+                if !val.is_empty() && !val.eq_ignore_ascii_case("default") {
                     env_overrides.insert((*env_key).to_string(), val.to_string());
                     imported += 1;
                 }
