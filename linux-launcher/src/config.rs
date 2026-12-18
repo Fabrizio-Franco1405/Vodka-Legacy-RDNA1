@@ -105,7 +105,14 @@ impl LauncherConfig {
             if cfg.proton_bin.is_empty() { if let Some(p) = ap { cfg.proton_bin = p; } }
             if !cfg.vodka_dir.is_empty() {
                 let ini = crate::settings_ini::settings_ini_path(&cfg.vodka_dir);
-                let _ = crate::settings_ini::import_from_ini(&ini, &mut cfg.env_overrides);
+                let ini_newer = std::fs::metadata(&ini)
+                    .and_then(|m| m.modified())
+                    .ok()
+                    .zip(std::fs::metadata(&path).and_then(|m| m.modified()).ok())
+                    .is_none_or(|(im, cm)| im >= cm);
+                if ini_newer {
+                    let _ = crate::settings_ini::import_from_ini(&ini, &mut cfg.env_overrides);
+                }
             }
             return cfg;
         }
