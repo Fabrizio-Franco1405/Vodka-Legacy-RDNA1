@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+chrono = "0.4"
 discord-rich-presence = "0.2"
 eframe = { version = "0.31", default-features = true }
 egui-phosphor = "0.9"

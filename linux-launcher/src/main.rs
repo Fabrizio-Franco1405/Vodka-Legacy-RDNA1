@@ -1,4 +1,5 @@
 mod discord;
+mod playtime;
 use eframe::egui;
 use egui_phosphor::regular as icons;
 use std::path::Path;
@@ -107,6 +108,7 @@ struct VodkaApp {
     last_busy_poll: std::time::Instant,
     locale: i18n::Locale,
     discord: discord::DiscordPresence,
+    session_start: Option<std::time::Instant>,
 }
 
 impl VodkaApp {
@@ -141,6 +143,7 @@ impl VodkaApp {
             last_busy_poll: std::time::Instant::now(),
             locale,
             discord: discord::DiscordPresence::new(None),
+            session_start: if game_busy { Some(std::time::Instant::now()) } else { None },
         };
         app.reload_latest_log();
         app
@@ -208,6 +211,17 @@ impl eframe::App for VodkaApp {
             if self.game_busy && !now_busy {
                 self.status = self.locale.get("launcher.ready", "Ready");
                 self.sync_from_settings_ini();
+            }
+            if now_busy {
+                if self.session_start.is_none() {
+                    self.session_start = Some(std::time::Instant::now());
+                    self.cfg.last_played_epoch = Some(playtime::now_epoch());
+                    let _ = self.cfg.save_to(&LauncherConfig::config_path());
+                }
+            } else if let Some(start) = self.session_start.take() {
+                self.cfg.total_playtime_secs = self.cfg.total_playtime_secs.saturating_add(start.elapsed().as_secs());
+                self.cfg.last_played_epoch = Some(playtime::now_epoch());
+                let _ = self.cfg.save_to(&LauncherConfig::config_path());
             }
             self.game_busy = now_busy;
             let discord_on = self.cfg.env_overrides.get("VODKA_DISCORD_RPC").map(|s| s != "0" && s != "off" && s != "false").unwrap_or(true);
@@ -346,6 +360,31 @@ impl VodkaApp {
 
         let browse = self.locale.get("launcher.browse", "Browse");
         egui::ScrollArea::vertical().show(ui, |ui| {
+            let is_es = self
+                .cfg
+                .env_overrides
+                .get("LARP_LANGUAGE")
+                .map(|s| s.to_ascii_lowercase().starts_with("es"))
+                .unwrap_or(false);
+            let live_secs = self.cfg.total_playtime_secs
+                + self.session_start.map(|s| s.elapsed().as_secs()).unwrap_or(0);
+            let pt_lbl = if is_es { "Tiempo jugado" } else { "Total playtime" };
+            let lp_lbl = if is_es { "Última sesión" } else { "Last played" };
+            let pt_val = playtime::format_playtime(live_secs, is_es);
+            let lp_val = if self.game_busy {
+                if is_es { "Jugando ahora".to_string() } else { "Playing now".to_string() }
+            } else {
+                playtime::format_last_played(self.cfg.last_played_epoch, is_es)
+            };
+            Self::card(ui, pal, |ui| {
+                ui.columns(2, |cols| {
+                    cols[0].label(egui::RichText::new(pt_lbl).size(12.0).color(c32(pal.text_dim)));
+                    cols[0].label(egui::RichText::new(pt_val).size(18.0).strong().color(c32(pal.text)));
+                    cols[1].label(egui::RichText::new(lp_lbl).size(12.0).color(c32(pal.text_dim)));
+                    cols[1].label(egui::RichText::new(lp_val).size(18.0).strong().color(c32(pal.accent)));
+                });
+            });
+            ui.add_space(10.0);
             Self::card(ui, pal, |ui| {
                 ui.label(egui::RichText::new("1. VODKA core folder (vodka.exe)").strong().size(14.5).color(c32(pal.text)));
                 ui.horizontal(|ui| {

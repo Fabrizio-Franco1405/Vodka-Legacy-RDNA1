@@ -19,6 +19,10 @@ pub struct LauncherConfig {
     #[serde(default)]
     pub theme: Theme,
     pub env_overrides: BTreeMap<String, String>,
+    #[serde(default)]
+    pub total_playtime_secs: u64,
+    #[serde(default)]
+    pub last_played_epoch: Option<u64>,
 }
 
 fn read_env_file() -> (Option<String>, Option<String>, Option<String>) {
@@ -69,6 +73,8 @@ impl Default for LauncherConfig {
             no_hold: false,
             theme: Theme::Ember,
             env_overrides: BTreeMap::new(),
+            total_playtime_secs: 0,
+            last_played_epoch: None,
         }
     }
 }
