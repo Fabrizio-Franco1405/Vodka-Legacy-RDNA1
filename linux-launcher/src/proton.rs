@@ -89,6 +89,20 @@ pub fn build_launch_spec(cfg: &LauncherConfig, prepare_only: bool) -> Result<Lau
         }
     }
 
+    let existing_dll = env
+        .get("WINEDLLOVERRIDES")
+        .cloned()
+        .or_else(|| std::env::var("WINEDLLOVERRIDES").ok())
+        .unwrap_or_default();
+    if !existing_dll.contains("d3dcompiler_47=") {
+        let merged = if existing_dll.trim().is_empty() {
+            "d3dcompiler_47=n,b".to_string()
+        } else {
+            format!("{};d3dcompiler_47=n,b", existing_dll.trim_end_matches(';'))
+        };
+        env.insert("WINEDLLOVERRIDES".into(), merged);
+    }
+
     let mut args = vec!["run".into(), vodka_exe.to_string_lossy().into_owned()];
     if prepare_only {
         args.push("prepare-shaders".into());
