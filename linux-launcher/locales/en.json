@@ -61,7 +61,9 @@
     "opt.LARP_RESIDENCY_ALIAS_POOL.label": "Alias Pool High Priority",
     "opt.LARP_RESIDENCY_ALIAS_POOL.about": "Protects the shared alias pool from eviction on 8 GB GPUs.",
     "opt.LARP_D3D12_DRED.label": "D3D12 DRED Diagnostics",
-    "opt.LARP_D3D12_DRED.about": "Logs the exact faulting GPU address on device removal crashes."
+    "opt.LARP_D3D12_DRED.about": "Logs the exact faulting GPU address on device removal crashes.",
+    "opt.VODKA_DISCORD_RPC.label": "Discord Rich Presence",
+    "opt.VODKA_DISCORD_RPC.about": "Show Grand Theft Auto VI activity on Discord while playing."
   },
   "launcher.running": "Running...",
   "launcher.launching": "Launching Vodka...",

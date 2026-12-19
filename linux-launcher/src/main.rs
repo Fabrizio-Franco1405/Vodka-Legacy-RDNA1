@@ -1,3 +1,4 @@
+mod discord;
 use eframe::egui;
 use egui_phosphor::regular as icons;
 use std::path::Path;
@@ -105,6 +106,7 @@ struct VodkaApp {
     game_busy: bool,
     last_busy_poll: std::time::Instant,
     locale: i18n::Locale,
+    discord: discord::DiscordPresence,
 }
 
 impl VodkaApp {
@@ -138,6 +140,7 @@ impl VodkaApp {
             game_busy,
             last_busy_poll: std::time::Instant::now(),
             locale,
+            discord: discord::DiscordPresence::new(None),
         };
         app.reload_latest_log();
         app
@@ -207,6 +210,8 @@ impl eframe::App for VodkaApp {
                 self.sync_from_settings_ini();
             }
             self.game_busy = now_busy;
+            let discord_on = self.cfg.env_overrides.get("VODKA_DISCORD_RPC").map(|s| s != "0" && s != "off" && s != "false").unwrap_or(true);
+            self.discord.sync(self.game_busy && discord_on, "Playing on Linux", "VODKA · Proton");
             self.last_busy_poll = std::time::Instant::now();
         }
         if self.game_busy {

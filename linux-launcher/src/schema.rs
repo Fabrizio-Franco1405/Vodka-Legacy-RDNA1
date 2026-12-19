@@ -131,6 +131,7 @@ pub const SETTINGS: &[SettingDef] = &[
     SettingDef { env_key: "LARP_HAPTICS_GAIN_DB", label_key: "look.start.haptics_gain.label", about_key: "look.start.haptics_gain.about", title: "Haptics Gain (dB)", desc: "Gain in dB (0 to 14).", section: Section::Controller, default_val: "8.0", control: Control::Text("8.0") },
 
     // --- GAME & LAUNCHER ---
+    SettingDef { env_key: "VODKA_DISCORD_RPC", label_key: "opt.VODKA_DISCORD_RPC.label", about_key: "opt.VODKA_DISCORD_RPC.about", title: "Discord Rich Presence", desc: "Show Grand Theft Auto VI activity on Discord while playing.", section: Section::GameLauncher, default_val: "1", control: Control::Toggle },
     SettingDef { env_key: "LARP_LANGUAGE", label_key: "setting.language.label", about_key: "setting.language.about", title: "Language", desc: "UI, overlay and launcher language.", section: Section::GameLauncher, default_val: "auto", control: Control::Dropdown(&["auto", "es", "en", "pt-BR", "fr", "de", "it", "pl", "ru", "tr", "zh-CN", "zh-TW"]) },
     SettingDef { env_key: "LARP_DSP_REVERB", label_key: "opt.LARP_DSP_REVERB.label", about_key: "opt.LARP_DSP_REVERB.about", title: "Audio Convolution Reverb", desc: "Disable (0) to reduce CPU audio stutter.", section: Section::GameLauncher, default_val: "1", control: Control::Toggle },
     SettingDef { env_key: "LARP_NO_MODS", label_key: "opt.LARP_NO_MODS.label", about_key: "opt.LARP_NO_MODS.about", title: "Disable Mods (.dll/.asi)", desc: "Skip loading files from mods/.", section: Section::GameLauncher, default_val: "0", control: Control::Toggle },
