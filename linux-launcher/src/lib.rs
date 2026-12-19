@@ -4,3 +4,6 @@ pub mod proton;
 pub mod schema;
 pub mod settings_ini;
 pub mod theme;
+pub mod discord;
+pub mod playtime;
+pub mod runtimes;

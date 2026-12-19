@@ -25,6 +25,8 @@ pub const F10_ENV_MAP: &[(&str, &str)] = &[
     ("perf_overlay", "LARP_PERF_OVERLAY"),
     ("prompts", "LARP_PROMPTS"),
     ("controls", "LARP_CONTROLS"),
+    ("motion_blur", "LARP_MOTION_BLUR"),
+    ("traffic_density", "LARP_TRAFFIC_DENSITY"),
 ];
 
 pub fn settings_ini_path(vodka_dir: &str) -> PathBuf {
@@ -93,4 +95,18 @@ pub fn export_to_ini(ini_path: &Path, env_overrides: &BTreeMap<String, String>) 
     }
     std::fs::write(ini_path, out).map_err(|e| e.to_string())?;
     Ok(written)
+}
+
+/// Devuelve la fecha de modificación actual de settings.ini para detectar cambios externos (F10).
+pub fn ini_mtime(ini_path: &Path) -> Option<std::time::SystemTime> {
+    std::fs::metadata(ini_path).ok()?.modified().ok()
+}
+
+/// Lee el contenido crudo de settings.ini para el visor de solo lectura en el launcher.
+pub fn read_raw_ini(ini_path: &Path) -> String {
+    match std::fs::read_to_string(ini_path) {
+        Ok(s) if !s.trim().is_empty() => s,
+        Ok(_) => "(settings.ini está vacío)".to_string(),
+        Err(_) => "(settings.ini aún no existe)".to_string(),
+    }
 }
