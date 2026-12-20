@@ -248,7 +248,6 @@ impl eframe::App for VodkaApp {
                     self.last_ini_mtime = cur_mtime;
                     if n > 0 {
                         let _ = self.cfg.save();
-                        self.status = format!("settings.ini synced ({n} keys)");
                     }
                 }
             }
@@ -534,16 +533,6 @@ impl VodkaApp {
         ui.horizontal(|ui| {
             ui.label(egui::RichText::new(self.locale.get("menu.title", "Settings")).size(26.0).strong().color(c32(pal.text)));
             ui.add_space(12.0);
-            let changed_count = self.cfg.env_overrides.len();
-            let changed_lbl = self.locale.get("launcher.changed", "Changed");
-            egui::Frame::new()
-                .fill(c32(pal.card))
-                .stroke(egui::Stroke::new(1.0_f32, c32(pal.border)))
-                .corner_radius(egui::CornerRadius::same(12))
-                .inner_margin(egui::Margin::symmetric(10, 4))
-                .show(ui, |ui| {
-                    ui.label(egui::RichText::new(format!("{changed_lbl} {changed_count}")).color(if changed_count > 0 { c32(pal.accent) } else { c32(pal.text_dim) }).size(12.0));
-                });
             if ui.button(format!("{}  {}", icons::ARROW_COUNTER_CLOCKWISE, self.locale.get("look.foot.reset_default", "Reset section"))).clicked() {
                 let sec = self.section;
                 for s in SETTINGS.iter().filter(|s| s.section == sec) {
