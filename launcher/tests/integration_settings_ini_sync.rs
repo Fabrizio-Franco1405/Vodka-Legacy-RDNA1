@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 use std::fs;
-use vodka_linux_launcher::settings_ini::{export_to_ini, import_from_ini, ini_mtime, read_raw_ini};
+use vodka_launcher::settings_ini::{export_to_ini, import_from_ini, ini_mtime, read_raw_ini};
 
 fn temp_ini(name: &str) -> std::path::PathBuf {
     let p = std::env::temp_dir().join(format!("vodka_ini_{}_{}.ini", name, std::process::id()));

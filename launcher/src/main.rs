@@ -1,11 +1,11 @@
-use vodka_linux_launcher::{discord, playtime, runtimes};
+use vodka_launcher::{discord, playtime, runtimes};
 use eframe::egui;
 use egui_phosphor::regular as icons;
 use std::path::Path;
-use vodka_linux_launcher::config::LauncherConfig;
-use vodka_linux_launcher::schema::{Control, Section, SETTINGS};
-use vodka_linux_launcher::theme::{Palette, Theme};
-use vodka_linux_launcher::{i18n, proton};
+use vodka_launcher::config::LauncherConfig;
+use vodka_launcher::schema::{Control, Section, SETTINGS};
+use vodka_launcher::theme::{Palette, Theme};
+use vodka_launcher::{i18n, platform};
 
 const OK_GREEN: egui::Color32 = egui::Color32::from_rgb(34, 197, 94);
 const WARN_AMBER: egui::Color32 = egui::Color32::from_rgb(245, 158, 11);
@@ -129,7 +129,7 @@ impl VodkaApp {
         let locale = i18n::Locale::load(&init_lang);
         let ready_txt = locale.get("launcher.ready", "Ready");
         let (launch_tx, launch_rx) = std::sync::mpsc::channel();
-        let game_busy = proton::is_game_busy();
+        let game_busy = platform::is_game_busy();
         let mut app = Self {
             cfg,
             tab: Tab::Play,
@@ -155,8 +155,8 @@ impl VodkaApp {
 
     fn sync_from_settings_ini(&mut self) {
         if !self.cfg.vodka_dir.is_empty() {
-            let ini = vodka_linux_launcher::settings_ini::settings_ini_path(&self.cfg.vodka_dir);
-            let _ = vodka_linux_launcher::settings_ini::import_from_ini(&ini, &mut self.cfg.env_overrides);
+            let ini = vodka_launcher::settings_ini::settings_ini_path(&self.cfg.vodka_dir);
+            let _ = vodka_launcher::settings_ini::import_from_ini(&ini, &mut self.cfg.env_overrides);
             let _ = self.cfg.save_to(&LauncherConfig::config_path());
         }
     }
@@ -241,10 +241,10 @@ impl eframe::App for VodkaApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         if self.last_ini_poll.elapsed() >= std::time::Duration::from_secs(1) {
             self.last_ini_poll = std::time::Instant::now();
-            let ini_p = vodka_linux_launcher::settings_ini::settings_ini_path(&self.cfg.vodka_dir);
-            let cur_mtime = vodka_linux_launcher::settings_ini::ini_mtime(&ini_p);
+            let ini_p = vodka_launcher::settings_ini::settings_ini_path(&self.cfg.vodka_dir);
+            let cur_mtime = vodka_launcher::settings_ini::ini_mtime(&ini_p);
             if cur_mtime.is_some() && cur_mtime != self.last_ini_mtime {
-                if let Ok(n) = vodka_linux_launcher::settings_ini::import_from_ini(&ini_p, &mut self.cfg.env_overrides) {
+                if let Ok(n) = vodka_launcher::settings_ini::import_from_ini(&ini_p, &mut self.cfg.env_overrides) {
                     self.last_ini_mtime = cur_mtime;
                     if n > 0 {
                         let _ = self.cfg.save();
@@ -265,7 +265,7 @@ impl eframe::App for VodkaApp {
             }
         }
         if self.last_busy_poll.elapsed() >= std::time::Duration::from_millis(500) {
-            let now_busy = proton::is_game_busy();
+            let now_busy = platform::is_game_busy();
             if self.game_busy && !now_busy {
                 self.status = self.locale.get("launcher.ready", "Ready");
                 self.sync_from_settings_ini();
@@ -309,7 +309,7 @@ impl eframe::App for VodkaApp {
                     .corner_radius(egui::CornerRadius::same(4))
                     .inner_margin(egui::Margin::symmetric(8, 2))
                     .show(ui, |ui| {
-                        ui.label(egui::RichText::new("LINUX NATIVE").size(10.0).strong().color(egui::Color32::WHITE));
+                        ui.label(egui::RichText::new(platform::BADGE_LABEL).size(10.0).strong().color(egui::Color32::WHITE));
                     });
                 ui.add_space(22.0);
 
@@ -369,7 +369,7 @@ impl eframe::App for VodkaApp {
                             self.status = self.locale.get("launcher.launching", "Launching Vodka...");
                             let tx = self.launch_tx.clone();
                             let ctx_rep = ctx.clone();
-                            let started = proton::launch_vodka_async(self.cfg.clone(), false, move |res, busy| {
+                            let started = platform::launch_vodka_async(self.cfg.clone(), false, move |res, busy| {
                                 let _ = tx.send((res, busy));
                                 ctx_rep.request_repaint();
                             });
@@ -388,7 +388,7 @@ impl eframe::App for VodkaApp {
                             self.status = self.locale.get("launcher.launching", "Launching Vodka...");
                             let tx = self.launch_tx.clone();
                             let ctx_rep = ctx.clone();
-                            let started = proton::launch_vodka_async(self.cfg.clone(), true, move |res, busy| {
+                            let started = platform::launch_vodka_async(self.cfg.clone(), true, move |res, busy| {
                                 let _ = tx.send((res, busy));
                                 ctx_rep.request_repaint();
                             });
@@ -828,11 +828,11 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1180.0, 760.0])
             .with_min_inner_size([1050.0, 680.0])
-            .with_title("VODKA Linux Launcher"),
+            .with_title(platform::WINDOW_TITLE),
         ..Default::default()
     };
     eframe::run_native(
-        "VODKA Linux Launcher",
+        platform::WINDOW_TITLE,
         options,
         Box::new(|cc| Ok(Box::new(VodkaApp::new(cc)))),
     )

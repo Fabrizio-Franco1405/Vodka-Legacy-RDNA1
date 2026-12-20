@@ -2,8 +2,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-LAUNCHER_DIR="$REPO_ROOT/linux-launcher"
-BIN="$LAUNCHER_DIR/target/release/vodka-linux-launcher"
+LAUNCHER_DIR="$REPO_ROOT/launcher"
+BIN="$LAUNCHER_DIR/target/release/vodka-launcher"
 
 if [[ "$(uname -s)" != "Linux" ]]; then
     echo "Este script es solo para Linux. En Windows usa vodka-launcher.exe."

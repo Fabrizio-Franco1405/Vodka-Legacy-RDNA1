@@ -19,7 +19,7 @@ Get the latest Linux/Proton release package from the [Releases page](https://git
 ## Quick Start (Linux + Proton)
 
 1. Download and extract `Vodka-Linux-Proton-<version>-linux-x86_64.zip`.
-2. Run `./vodka-linux-launcher`.
+2. Run `./vodka-launcher`.
 3. Select your Vodka directory (`vodka.exe`), game directory (`game_scarlett_master.exe`), and Proton binary (e.g. `Proton - Experimental`).
 4. Click **Prepare Shaders** on first run, then **Play**.
 

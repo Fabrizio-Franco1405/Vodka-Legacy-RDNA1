@@ -1,11 +1,11 @@
 use std::fs;
 use std::path::PathBuf;
-use vodka_linux_launcher::config::LauncherConfig;
-use vodka_linux_launcher::i18n::Locale;
-use vodka_linux_launcher::proton::{build_launch_spec, to_win_path, validate_paths};
-use vodka_linux_launcher::schema::{Control, SETTINGS};
-use vodka_linux_launcher::settings_ini::{export_to_ini, import_from_ini, settings_ini_path, F10_ENV_MAP};
-use vodka_linux_launcher::theme::Theme;
+use vodka_launcher::config::LauncherConfig;
+use vodka_launcher::i18n::Locale;
+use vodka_launcher::proton::{build_launch_spec, to_win_path, validate_paths};
+use vodka_launcher::schema::{Control, SETTINGS};
+use vodka_launcher::settings_ini::{export_to_ini, import_from_ini, settings_ini_path, F10_ENV_MAP};
+use vodka_launcher::theme::Theme;
 
 fn make_sandbox(name: &str) -> (PathBuf, LauncherConfig) {
     let root = std::env::temp_dir().join(format!("vodka_test_{name}_{}", std::process::id()));
@@ -240,7 +240,7 @@ fn test_100_percent_settings_have_exact_translations() {
 
 #[test]
 fn test_single_instance_launch_lock_prevents_duplicates() {
-    use vodka_linux_launcher::proton;
+    use vodka_launcher::proton;
     proton::release_launch();
     assert!(proton::try_acquire_launch(), "El primer clic debe adquirir el candado");
     for _ in 0..100 {

@@ -1,4 +1,4 @@
-use vodka_linux_launcher::playtime::{format_last_played, format_playtime, now_epoch};
+use vodka_launcher::playtime::{format_last_played, format_playtime, now_epoch};
 
 #[test]
 fn playtime_zero_seconds() {

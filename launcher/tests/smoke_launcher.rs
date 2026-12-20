@@ -1,6 +1,6 @@
 use std::collections::HashSet;
-use vodka_linux_launcher::schema::{Section, SETTINGS};
-use vodka_linux_launcher::theme::Theme;
+use vodka_launcher::schema::{Section, SETTINGS};
+use vodka_launcher::theme::Theme;
 
 #[test]
 fn smoke_settings_not_empty() {

@@ -30,22 +30,15 @@ fn load_merged_map(tag: &str) -> HashMap<String, String> {
         .ok()
         .and_then(|p| p.parent().map(|d| d.to_path_buf()));
 
-    let mut larp_paths = vec![
-        PathBuf::from(format!("larp/locales/{tag}.json")),
-        PathBuf::from(format!("../larp/locales/{tag}.json")),
-        PathBuf::from(format!("larp-locales/{tag}.json")),
-    ];
     let mut launcher_paths = vec![
-        PathBuf::from(format!("linux-launcher/locales/{tag}.json")),
+        PathBuf::from(format!("launcher/locales/{tag}.json")),
         PathBuf::from(format!("locales/{tag}.json")),
     ];
 
     if let Some(dir) = exe_dir {
-        larp_paths.insert(0, dir.join(format!("larp-locales/{tag}.json")));
         launcher_paths.insert(0, dir.join(format!("locales/{tag}.json")));
     }
 
-    load_into(&mut map, &larp_paths);
     load_into(&mut map, &launcher_paths);
     map
 }
@@ -121,4 +114,38 @@ impl Locale {
         };
         self.get(key, raw)
     }
+}
+
+pub fn available_locales() -> Vec<String> {
+    let mut dirs = vec![
+        PathBuf::from("launcher/locales"),
+        PathBuf::from("locales"),
+    ];
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            dirs.insert(0, dir.join("locales"));
+        }
+    }
+    let mut tags = Vec::new();
+    for dir in dirs {
+        if let Ok(entries) = std::fs::read_dir(&dir) {
+            for entry in entries.flatten() {
+                let p = entry.path();
+                if p.extension().and_then(|e| e.to_str()) == Some("json") {
+                    if let Some(stem) = p.file_stem().and_then(|s| s.to_str()) {
+                        if !tags.iter().any(|t| t == stem) {
+                            tags.push(stem.to_string());
+                        }
+                    }
+                }
+            }
+            if !tags.is_empty() {
+                break;
+            }
+        }
+    }
+    tags.sort();
+    let mut out = vec!["auto".to_string()];
+    out.extend(tags);
+    out
 }

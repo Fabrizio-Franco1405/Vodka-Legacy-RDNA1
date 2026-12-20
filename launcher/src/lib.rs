@@ -7,3 +7,4 @@ pub mod theme;
 pub mod discord;
 pub mod playtime;
 pub mod runtimes;
+pub mod platform;

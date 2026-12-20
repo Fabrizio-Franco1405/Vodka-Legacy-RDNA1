@@ -1,7 +1,7 @@
 use std::path::Path;
-use vodka_linux_launcher::i18n::Locale;
-use vodka_linux_launcher::runtimes::RUNTIMES;
-use vodka_linux_launcher::schema::SETTINGS;
+use vodka_launcher::i18n::Locale;
+use vodka_launcher::runtimes::RUNTIMES;
+use vodka_launcher::schema::SETTINGS;
 
 #[test]
 fn i18n_garbage_language_code_never_panics() {

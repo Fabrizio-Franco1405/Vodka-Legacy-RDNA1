@@ -15,15 +15,14 @@ echo "[1/4] Ejecutando pruebas y verificacion CI local..."
 
 echo "[2/4] Preparando paquete portable en $STAGE_DIR..."
 rm -rf "$STAGE_DIR" "$ZIP_PATH"
-mkdir -p "$STAGE_DIR/locales" "$STAGE_DIR/larp-locales" "$STAGE_DIR/scripts/linux"
+mkdir -p "$STAGE_DIR/locales" "$STAGE_DIR/scripts/linux"
 
-cp "$REPO_ROOT/linux-launcher/target/release/vodka-linux-launcher" "$STAGE_DIR/vodka-linux-launcher"
-chmod +x "$STAGE_DIR/vodka-linux-launcher"
+cp "$REPO_ROOT/launcher/target/release/vodka-launcher" "$STAGE_DIR/vodka-launcher"
+chmod +x "$STAGE_DIR/vodka-launcher"
 
-cp "$REPO_ROOT"/linux-launcher/locales/*.json "$STAGE_DIR/locales/"
-cp "$REPO_ROOT"/larp/locales/*.json "$STAGE_DIR/larp-locales/"
+cp "$REPO_ROOT"/launcher/locales/*.json "$STAGE_DIR/locales/"
 cp "$REPO_ROOT/scripts/linux/linux-run.sh" "$STAGE_DIR/scripts/linux/"
-cp "$REPO_ROOT/scripts/linux/linux-launcher.sh" "$STAGE_DIR/scripts/linux/"
+cp "$REPO_ROOT/scripts/linux/launcher.sh" "$STAGE_DIR/scripts/linux/"
 chmod +x "$STAGE_DIR"/scripts/linux/*.sh
 
 cat > "$STAGE_DIR/README-LINUX.txt" <<EOF
@@ -31,7 +30,7 @@ Vodka-Legacy-RDNA1 — Linux/Proton Launcher (${VERSION})
 ========================================
 
 1. Extrae este archivo .zip en una carpeta con permisos de escritura.
-2. Ejecuta directamente ./vodka-linux-launcher (doble clic o terminal).
+2. Ejecuta directamente ./vodka-launcher (doble clic o terminal).
 3. Selecciona tu carpeta de Vodka (donde esta vodka.exe), la carpeta del juego
    (game_scarlett_master.exe) y tu binario de Proton, luego pulsa Play.
 EOF

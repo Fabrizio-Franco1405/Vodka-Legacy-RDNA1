@@ -1,5 +1,5 @@
 use std::fs;
-use vodka_linux_launcher::config::LauncherConfig;
+use vodka_launcher::config::LauncherConfig;
 
 fn temp_cfg_path(name: &str) -> std::path::PathBuf {
     let p = std::env::temp_dir().join(format!("vodka_cfg_{}_{}.json", name, std::process::id()));

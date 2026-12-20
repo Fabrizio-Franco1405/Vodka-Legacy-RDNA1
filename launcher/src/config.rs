@@ -81,12 +81,7 @@ impl Default for LauncherConfig {
 
 impl LauncherConfig {
     pub fn config_path() -> PathBuf {
-        let base = std::env::var("XDG_CONFIG_HOME")
-            .map(PathBuf::from)
-            .unwrap_or_else(|_| {
-                PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| ".".into())).join(".config")
-            });
-        base.join("vodka-linux-launcher").join("config.json")
+        crate::platform::config_path()
     }
 
     pub fn load_from(path: &Path) -> Result<Self, String> {

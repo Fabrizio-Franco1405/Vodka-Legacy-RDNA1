@@ -1,5 +1,5 @@
 use std::fs;
-use vodka_linux_launcher::runtimes::{install_runtime, is_installed, RUNTIMES};
+use vodka_launcher::runtimes::{install_runtime, is_installed, RUNTIMES};
 
 fn temp_dir(name: &str) -> std::path::PathBuf {
     let d = std::env::temp_dir().join(format!("vodka_test_rt_{}_{}", name, std::process::id()));
@@ -83,7 +83,7 @@ fn runtimes_deleting_dll_reverts_to_not_installed() {
 
 #[test]
 fn runtimes_direct_install_paths_match_check_files() {
-    use vodka_linux_launcher::runtimes::InstallKind;
+    use vodka_launcher::runtimes::InstallKind;
     for rt in RUNTIMES {
         if let InstallKind::DirectFile(rel) = rt.kind {
             assert!(
