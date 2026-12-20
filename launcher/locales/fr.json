@@ -1,5 +1,4 @@
 {
-  "tag": "fr",
   "messages": {
     "advisor.nv_heap_fix": "[advisor] Corrigez une fois depuis PowerShell administrateur : {0}",
     "advisor.nv_heap_warn": "[advisor] Le tas de shaders NVIDIA est à 512 Mio par défaut (risque de plantage Device Lost 0x887A0005).",
@@ -29,6 +28,7 @@
     "launcher.running": "En cours...",
     "launcher.saves": "Sauvegardes",
     "launcher.search": "Rechercher...",
+    "launcher.settings": "Paramètres",
     "launcher.setup_subtitle": "Les chemins Linux sont mappés automatiquement vers Z: pour Proton.",
     "launcher.setup_title": "Configurer VODKA",
     "launcher.system": "Système",

@@ -1,5 +1,4 @@
 {
-  "tag": "pt-BR",
   "messages": {
     "advisor.nv_heap_fix": "[advisor] Corrija uma vez em um PowerShell de Administrador: {0}",
     "advisor.nv_heap_warn": "[advisor] O heap de shaders da NVIDIA está no padrão de 512 MiB (pode causar falhas 0x887A0005 de perda de dispositivo).",
@@ -17,7 +16,7 @@
     "launcher.last_played": "Última vez jogado",
     "launcher.launching": "Iniciando o Vodka...",
     "launcher.lazy_pipelines": "Compilação tardia de pipelines",
-    "launcher.logs": "Logs",
+    "launcher.logs": "Registros",
     "launcher.no_hold": "Liberar retenção de menu (LARP_NO_HOLD)",
     "launcher.open_folder": "Abrir pasta",
     "launcher.open_logs": "Abrir pasta de logs",
@@ -27,8 +26,9 @@
     "launcher.ready": "Pronto",
     "launcher.reload": "Recarregar",
     "launcher.running": "Em execução...",
-    "launcher.saves": "Saves",
+    "launcher.saves": "Jogos salvos",
     "launcher.search": "Buscar configurações...",
+    "launcher.settings": "Configurações",
     "launcher.setup_subtitle": "Caminhos nativos do Linux são mapeados automaticamente para Z: no Proton.",
     "launcher.setup_title": "Configurar VODKA",
     "launcher.system": "Sistema",

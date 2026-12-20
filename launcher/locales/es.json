@@ -1,5 +1,4 @@
 {
-  "tag": "es",
   "messages": {
     "advisor.nv_heap_fix": "[asesor] Arréglalo una vez desde un PowerShell de administrador: {0}",
     "advisor.nv_heap_warn": "[asesor] La memoria de shaders de NVIDIA está en 512 MiB por defecto (puede causar cierres 0x887A0005 Device Lost).",
@@ -29,6 +28,7 @@
     "launcher.running": "En ejecución...",
     "launcher.saves": "Partidas",
     "launcher.search": "Buscar ajustes...",
+    "launcher.settings": "Ajustes",
     "launcher.setup_subtitle": "Las rutas nativas de Linux se mapean automáticamente a Z: para Proton.",
     "launcher.setup_title": "Configurar VODKA",
     "launcher.system": "Sistema",

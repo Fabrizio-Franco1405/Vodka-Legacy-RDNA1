@@ -115,3 +115,38 @@ fn i18n_all_locales_match_en_json_keys_1_to_1() {
         }
     }
 }
+
+#[test]
+fn i18n_strict_1_to_1_line_and_sidebar_parity() {
+    let en_raw = std::fs::read_to_string("locales/en.json").unwrap();
+    let en_val: serde_json::Value = serde_json::from_str(&en_raw).unwrap();
+    let en_msgs = en_val["messages"].as_object().unwrap();
+    let en_lines = en_raw.lines().count();
+
+    for entry in std::fs::read_dir("locales").unwrap().flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+            continue;
+        }
+        let stem = path.file_stem().unwrap().to_str().unwrap().to_string();
+        let raw = std::fs::read_to_string(&path).unwrap();
+        let val: serde_json::Value = serde_json::from_str(&raw).unwrap();
+        let msgs = val["messages"].as_object().unwrap();
+
+        assert_eq!(msgs.len(), en_msgs.len(), "{stem}.json key count mismatch");
+        assert_eq!(raw.lines().count(), en_lines, "{stem}.json line count mismatch");
+
+        if stem != "en" {
+            let keys: &[&str] = if stem == "de" {
+                &["launcher.saves", "launcher.logs"]
+            } else {
+                &["launcher.saves", "launcher.logs", "launcher.system"]
+            };
+            for &key in keys {
+                let v = msgs.get(key).and_then(|x| x.as_str()).unwrap_or("");
+                let en_v = en_msgs.get(key).and_then(|x| x.as_str()).unwrap_or("");
+                assert_ne!(v, en_v, "{stem}.json left {key} untranslated ({v})");
+            }
+        }
+    }
+}

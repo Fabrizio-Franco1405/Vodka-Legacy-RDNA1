@@ -1,5 +1,4 @@
 {
-  "tag": "de",
   "messages": {
     "advisor.nv_heap_fix": "[advisor] Einmalig in einer Administrator-PowerShell beheben: {0}",
     "advisor.nv_heap_warn": "[advisor] Der NVIDIA-Shader-Heap steht auf Standard 512 MiB (kann 0x887A0005 Device-Lost-Abstürze auslösen).",
@@ -29,6 +28,7 @@
     "launcher.running": "Läuft...",
     "launcher.saves": "Spielstände",
     "launcher.search": "Einstellungen suchen...",
+    "launcher.settings": "Einstellungen",
     "launcher.setup_subtitle": "Native Linux-Pfade werden automatisch auf Z: für Proton abgebildet.",
     "launcher.setup_title": "VODKA einrichten",
     "launcher.system": "System",

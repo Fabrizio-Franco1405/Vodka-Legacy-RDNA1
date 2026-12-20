@@ -1,5 +1,4 @@
 {
-  "tag": "en",
   "messages": {
     "advisor.nv_heap_fix": "[advisor] Fix once from an Administrator PowerShell: {0}",
     "advisor.nv_heap_warn": "[advisor] NVIDIA shader heap is at default 512 MiB (can cause 0x887A0005 Device Lost crashes).",
@@ -29,6 +28,7 @@
     "launcher.running": "Running...",
     "launcher.saves": "Saves",
     "launcher.search": "Search settings...",
+    "launcher.settings": "Settings",
     "launcher.setup_subtitle": "Native Linux paths are automatically mapped to Z: for Proton.",
     "launcher.setup_title": "Set up VODKA",
     "launcher.system": "System",

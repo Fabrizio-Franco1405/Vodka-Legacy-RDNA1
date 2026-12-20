@@ -1,5 +1,4 @@
 {
-  "tag": "it",
   "messages": {
     "advisor.nv_heap_fix": "[advisor] Correggilo una volta da un PowerShell come amministratore: {0}",
     "advisor.nv_heap_warn": "[advisor] La memoria shader di NVIDIA è al valore predefinito di 512 MiB (può causare crash 0x887A0005 Device Lost).",
@@ -17,7 +16,7 @@
     "launcher.last_played": "Ultima partita",
     "launcher.launching": "Avvio di Vodka...",
     "launcher.lazy_pipelines": "Compilazione differita delle pipeline",
-    "launcher.logs": "Log",
+    "launcher.logs": "Registri",
     "launcher.no_hold": "Rilascia blocco menu (LARP_NO_HOLD)",
     "launcher.open_folder": "Apri cartella",
     "launcher.open_logs": "Apri cartella log",
@@ -29,6 +28,7 @@
     "launcher.running": "In esecuzione...",
     "launcher.saves": "Salvataggi",
     "launcher.search": "Cerca impostazioni...",
+    "launcher.settings": "Impostazioni",
     "launcher.setup_subtitle": "I percorsi Linux vengono mappati automaticamente su Z: per Proton.",
     "launcher.setup_title": "Configura VODKA",
     "launcher.system": "Sistema",
