@@ -17,3 +17,5 @@ dist/
 vodka-base/
 vodka-integration/
 migration.json
+__pycache__/
+*.pyc

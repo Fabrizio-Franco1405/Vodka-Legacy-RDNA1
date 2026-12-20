@@ -4,9 +4,9 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
-VERSION="${1:-v0.8.8}"
+VERSION="${1:-v0.1.0}"
 OUT_DIR="$REPO_ROOT/dist"
-PKG_NAME="vodka-nomesh-${VERSION}-linux-x86_64"
+PKG_NAME="Vodka-Linux-Proton-${VERSION}-linux-x86_64"
 STAGE_DIR="$OUT_DIR/$PKG_NAME"
 ZIP_PATH="$OUT_DIR/${PKG_NAME}.zip"
 
@@ -27,7 +27,7 @@ cp "$REPO_ROOT/scripts/linux/linux-launcher.sh" "$STAGE_DIR/scripts/linux/"
 chmod +x "$STAGE_DIR"/scripts/linux/*.sh
 
 cat > "$STAGE_DIR/README-LINUX.txt" <<EOF
-VODKA Linux Native Launcher (${VERSION})
+Vodka-Legacy-RDNA1 — Linux/Proton Launcher (${VERSION})
 ========================================
 
 1. Extrae este archivo .zip en una carpeta con permisos de escritura.
